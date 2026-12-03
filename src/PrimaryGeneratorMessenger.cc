@@ -69,7 +69,8 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
      fMaximumPhiCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MaximumPhi", this)),
      fMinimumThetaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MinimumTheta", this)),
      fMaximumThetaCmd(new G4UIcmdWithADoubleAndUnit("/DetSys/gun/MaximumTheta", this)),
-     fVerbosityCmd(new G4UIcmdWithAnInteger("/DetSys/gun/verbose", this))
+     fVerbosityCmd(new G4UIcmdWithAnInteger("/DetSys/gun/verbose", this)),
+     fDebugFileCmd(new G4UIcmdWithAString("/DetSys/gun/DebugFile", this))
 {
    fNumberOfDecayingLaBrDetectorsCmd->SetGuidance("Set the number of radioactive LaBr detectors");
    fNumberOfDecayingLaBrDetectorsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -132,6 +133,9 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* Gun
 
    fVerbosityCmd->SetGuidance("Set verbosity of PrimaryGeneratorAction. Call before setting Kentucky properties if this should be applied to that class as well.");
    fVerbosityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+   fDebugFileCmd->SetGuidance("Provide file name for debug file for angular correlations. Writes energies, theta, and phi for the feeding and draining transitions to file.");
+   fDebugFileCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -155,6 +159,7 @@ PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()
    delete fMinimumThetaCmd;
    delete fMaximumThetaCmd;
    delete fVerbosityCmd;
+   delete fDebugFileCmd;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -239,6 +244,10 @@ void PrimaryGeneratorMessenger::SetNewValue(G4UIcommand* command, G4String newVa
    }
    if(command == fVerbosityCmd) {
       fAction->SetVerbosityLevel(G4UIcmdWithAnInteger::GetNewIntValue(newValue));
+      return;
+   }
+   if(command == fDebugFileCmd) {
+      fAction->DebugFile(newValue);
       return;
    }
 }

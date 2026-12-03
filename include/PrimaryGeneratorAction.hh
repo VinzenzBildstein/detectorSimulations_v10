@@ -37,6 +37,8 @@
 #ifndef PRIMARYGENERATORACTION_HH
 #define PRIMARYGENERATORACTION_HH
 
+#include <fstream>
+
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
 #include "G4ThreeVector.hh"
@@ -122,6 +124,8 @@ public:
 
    void SetVerbosityLevel(G4int val) { fVerbosityLevel = val; }
 
+   void DebugFile(const std::string& file);
+
 private:
    G4ParticleGun*             fParticleGun{nullptr};        //pointer a to G4 class
    DetectorConstruction*      fDetector{nullptr};           //pointer to the geometry
@@ -169,6 +173,8 @@ private:
    AcType   fAngularCorrelation{AcType::NoAngularCorrelation};
    G4double fEnergyFeeding{0.};
    G4double fEnergyDraining{0.};
+
+   std::ofstream fDebugFile;
 
    //functions
    void LaBrinit();

@@ -77,12 +77,22 @@ PrimaryGeneratorAction::PrimaryGeneratorAction(HistoManager* histoManager)
 
 PrimaryGeneratorAction::~PrimaryGeneratorAction()
 {
+   if(fDebugFile.is_open()) {
+      fDebugFile.close();
+   }
+
    delete fParticleGun;
    delete fGunMessenger;
    delete fBeamDistribution;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+void PrimaryGeneratorAction::DebugFile(const std::string& file)
+{
+   fDebugFile.open(file);
+   fDebugFile << "feedingE/D:feedingTheta/D:feedingPhi/D:drainingE/D:drainingTheta/D:drainingPhi/D:angle/D:theta/D:phi/D" << std::endl;
+}
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
@@ -202,6 +212,9 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
       }
 
       // If we want to simulate a realistic beam spot, instead of perfect pencil beam.
+      // This is not a beam spot with a radial gauss distribution but rather with a gaussian distribution in both x and y
+      // not sure if this was intended or if this is a mistake?
+      // Also, this risks having particles generated way outside the target (in very rare cases).
       if(fBeamSpotSigma > 0) {
          x = G4RandGauss::shoot(x, fBeamSpotSigma) * mm;
          y = G4RandGauss::shoot(y, fBeamSpotSigma) * mm;
@@ -520,6 +533,11 @@ void PrimaryGeneratorAction::GenerateAngularCorrelation(G4Event* anEvent)
    if(fVerbosityLevel > 0) {
       G4cout << __PRETTY_FUNCTION__ << ": created second gamma with energy " << fEnergyDraining / keV << " keV, theta " << direction2.theta() << ", and phi " << direction2.phi() << G4endl;
       G4cout << __PRETTY_FUNCTION__ << ": gamma 1 theta " << direction1.theta() / deg << " (" << theta / deg << "), phi " << direction1.phi() / deg << " (" << phi / deg << "), gamma 2 theta " << direction2.theta() / deg << ", phi " << direction2.phi() / deg << ", angle " << direction1.angle(direction2) / deg << " (newTheta " << newTheta / deg << ", newPhi " << newPhi / deg << ")" << G4endl;
+   }
+   if(fDebugFile.is_open()) {
+      fDebugFile << std::setw(12) << fEnergyFeeding / keV << " " << std::setw(12) << direction1.theta() / deg << " " << std::setw(12) << direction1.phi() / deg << " "
+                 << std::setw(12) << fEnergyDraining / keV << " " << std::setw(12) << direction2.theta() / deg << " " << std::setw(12) << direction2.phi() / deg << " "
+                 << std::setw(12) << direction1.angle(direction2) / deg << " " << std::setw(12) << newTheta / deg << " " << std::setw(12) << newPhi / deg << std::endl;
    }
 }
 
