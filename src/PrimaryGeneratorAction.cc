@@ -62,7 +62,7 @@ PrimaryGeneratorAction::PrimaryGeneratorAction(HistoManager* histoManager)
      //defaults for gun properties
      fNumberOfDecayingLaBrDetectors(0), fEffEnergy(0.0), fEffDirection{0.0 * mm, 0.0 * mm, 0.0 * mm},
      fEffDirectionBool(false), fEffPositionBool(false), fEffParticleBool(false), fEffPolarization(false),
-     fBeamSpotSigma(0. * mm), fTargetDistro(false), fNeedFileDistro(false), fMinimumPhi(0. * deg),
+     fBeamSpotSigma(0. * mm), fBeamSpotRadius(0. * mm), fTargetDistro(false), fNeedFileDistro(false), fMinimumPhi(0. * deg),
      fMaximumPhi(360. * deg), fMinimumTheta(0. * deg), fMaximumTheta(180. * deg)
 {
    //these 3 lines initialise the Gun, basic values
@@ -468,11 +468,14 @@ void PrimaryGeneratorAction::GenerateAngularCorrelation(G4Event* anEvent)
 
    fParticleGun->SetParticleDefinition(G4ParticleTable::GetParticleTable()->FindParticle("gamma"));
 
-   G4ThreeVector origin(0., 0., 0.);
+   // uniform disc shape distribution
+   G4double rho   = sqrt(G4UniformRand()) * fBeamSpotRadius;
+   G4double theta = G4UniformRand() * 2. * M_PI * radian;
+   G4ThreeVector origin(rho * std::cos(theta), rho * std::sin(theta), 0.);
    fParticleGun->SetParticlePosition(origin);
    fParticleGun->SetParticleEnergy(fEnergyFeeding);
 
-   G4double theta = std::acos(2. * G4UniformRand() - 1.) * radian;
+   theta          = std::acos(2. * G4UniformRand() - 1.) * radian;
    G4double phi   = G4UniformRand() * 2. * M_PI * radian;
 
    G4ThreeVector direction1(0., 0., 1.);

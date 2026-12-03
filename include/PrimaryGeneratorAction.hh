@@ -102,8 +102,9 @@ public:
       fConeAngleBool    = true;
       fEffDirectionBool = true;
    }
-   void SetConeMinAngle(G4double num1) { fAngleMinInit = num1; }
-   void SetBeamSpotSigma(G4double num1) { fBeamSpotSigma = num1; }
+   void SetConeMinAngle(G4double num) { fAngleMinInit = num; }
+   void SetBeamSpotSigma(G4double num) { fBeamSpotSigma = num; }
+   void BeamSpotRadius(G4double val) { fBeamSpotRadius = val; }
    void PassTarget(G4double);
    void PrepareBeamFile(const G4String&);
    void SetLayeredTargetBeamDistro(G4int layer);
@@ -152,6 +153,7 @@ private:
    G4bool   fConeAngleBool;
    G4double fAngleMinInit;
    G4double fBeamSpotSigma;
+   G4double fBeamSpotRadius;
 
    G4bool   fTargetDistro;
    G4double fLayerStart;

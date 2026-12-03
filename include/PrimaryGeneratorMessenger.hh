@@ -74,6 +74,7 @@ private:
    G4UIcmdWithADoubleAndUnit* fConeAngleCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fConeMinAngleCmd{nullptr};
    G4UIcmdWithADoubleAndUnit* fBeamSpotSigmaCmd{nullptr};
+   G4UIcmdWithADoubleAndUnit* fBeamSpotRadiusCmd{nullptr};
    G4UIcmdWithAnInteger*      fBeamDistroCmd{nullptr};
    G4UIcmdWithAString*        fBeamFileCmd{nullptr};
    G4UIcmdWith3Vector*        fAngularCorrelationCmd{nullptr};
