@@ -132,7 +132,7 @@ target_link_libraries(Griffinv10 ${Geant4_LIBRARIES} ${HBOOK_LIBRARIES} GSL::gsl
 # relies on these scripts being in the current working directory.
 #
 set(Griffinv10_SCRIPTS
-	Griffinv10.in run.mac vis.mac PTCrossSections.dat DTCrossSections.dat DDCrossSections.dat
+   Griffinv10.in run.mac vis.mac PTCrossSections.dat DTCrossSections.dat DDCrossSections.dat RunAngularCorrelationSimulations.sh
   )
 
 foreach(_script ${Griffinv10_SCRIPTS})
@@ -147,6 +147,7 @@ endforeach()
 # Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
 #
 install(TARGETS Griffinv10 DESTINATION bin)
+install(TARGETS RunAngularCorrelationSimulations.sh DESTINATION bin)
 
 #----------------------------------------------------------------------------
 # create a compile_commands.json file which can be used for clang-tidy
