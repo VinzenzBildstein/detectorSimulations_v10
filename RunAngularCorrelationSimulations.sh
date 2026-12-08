@@ -30,9 +30,9 @@ set -o errexit -o pipefail -o noclobber -o nounset
 # ignore errexit with `&& true`
 getopt --test > /dev/null && true
 if [[ $? -ne 4 ]]; then
-    echo 'I’m sorry, `getopt --test` failed in this environment.'
-    usage
-    exit 1
+   echo "I’m sorry, \"getopt --test\" failed in this environment."
+   usage
+   exit 1
 fi
 
 # option --output/-o requires 1 argument
@@ -92,7 +92,7 @@ while true; do
     esac
 done
 
-if [ ${FeedingEnergy} -eq 0 ] | [ ${DrainingEnergy} -eq 0 ] ; then
+if [ "${FeedingEnergy}" -eq 0 ] || [ "${DrainingEnergy}" -eq 0 ] ; then
    echo "Need at least a feeding and a draining energy"
    usage
    exit 1
@@ -100,8 +100,8 @@ fi
 
 # if number of threads have not been set via command line, calculate them now
 # 1 for 1M events or less, 2 for 1M to 10M events, otherwise 10
-if [ ${Threads} -le 0 ] ; then
-   Threads=$(($NofEvents / 1000000))
+if [ "${Threads}" -le 0 ] ; then
+   Threads=$((NofEvents / 1000000))
    if [ ${Threads} -le 0 ] ; then
       Threads=1
    fi
@@ -111,17 +111,17 @@ if [ ${Threads} -le 0 ] ; then
 fi
 
 # if OutputDirectory is not an absolute path, prepend the current working directory
-OutputDirectory="$(realpath ${OutputDirectory})"
+OutputDirectory="$(realpath "${OutputDirectory}")"
 # if Macro is not an absolute path, prepend the current working directory
-Macro="$(realpath ${Macro})"
+Macro="$(realpath "${Macro}")"
 
-if [ -e ${OutputDirectory} ] ; then
+if [ -e "${OutputDirectory}" ] ; then
    echo "${OutputDirectory} already exists, not overwriting it."
    exit 1
 fi
 
 # if we reach here, the output directory does not exist
-mkdir -p ${OutputDirectory}
+mkdir -p "${OutputDirectory}"
 
 echo "Writing to ${OutputDirectory} using ${Threads} threads"
 echo "Feeding gamma-ray energy  = ${FeedingEnergy}"
@@ -217,7 +217,7 @@ for z in 0 2 4 ; do
 /run/beamOn ${NofEvents}
 EOF
    else
-      cp ${Macro} ${name}.mac
+      cp "${Macro}" "${name}.mac"
       cat >> "${name}.mac" << EOF
 /Histo/FileName ${OutputDirectory}/${name}
 
@@ -234,7 +234,7 @@ EOF
 done
 
 # move the macros and log-files to the output directory
-mv ${tmpDir}/*.mac ${OutputDirectory}
-mv ${tmpDir}/*.out ${OutputDirectory}
+mv "${tmpDir}/*.mac" "${OutputDirectory}"
+mv "${tmpDir}/*.out" "${OutputDirectory}"
 
 echo "Results moved to ${OutputDirectory}"
